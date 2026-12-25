@@ -1,0 +1,13 @@
+# Local render output and dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*.csv
+cat-hats-output/
+demo/
+demo-output/
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db

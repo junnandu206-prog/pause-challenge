@@ -1,0 +1,12 @@
+{
+  "fps": 16,
+  "frames": 15,
+  "intro": 1,
+  "outro": 14,
+  "eggs": [2, 1],
+  "shots": [
+    {"start": 1, "hit": 3, "last": 4, "end": 6, "i": 0, "j": 0},
+    {"start": 6, "hit": 8, "last": 8, "end": 10, "i": 0, "j": 1},
+    {"start": 10, "hit": 12, "last": 12, "end": 14, "i": 1, "j": 0}
+  ]
+}
