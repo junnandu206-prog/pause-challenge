@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><title>暂停挑战 · 钧男AI</title>
+<style>
+:root{--ink:#fbf6ec;--muted:#afb6d2;--bg:#101326;--line:#343856;--gold:#ffe078;--mint:#8ef5d5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 54%,#202c52 0,transparent 49%),var(--bg);color:var(--ink);font:15px/1.68 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+header,main,footer{width:min(1090px,93%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 1px 18px;border-bottom:1px solid var(--line)}
+header b{letter-spacing:.04em;font-size:18px}
+header small{font-size:12px;letter-spacing:.09em;color:var(--muted)}
+.mark{display:inline-flex;gap:4px;padding:7px 8px;background:var(--gold);vertical-align:middle;border-radius:7px;margin-right:12px}
+.mark:before,.mark:after{display:block;content:"";background:#15182d;width:5px;height:15px}
+main{display:grid;grid-template-columns: minmax(290px,420px) minmax(0,1fr);gap:5%;padding:34px 0 28px;align-items:start}
+section.player{border:1px solid #464b71;background:#13172c;border-radius:24px;box-shadow:0 18px 46px #03061e69;padding:10px;position:sticky;top:14px;justify-self:center;width:min(100%,calc((100vh - 132px)*.5625 + 20px));min-width:302px}
+video{display:block;border-radius:16px;width:100%;aspect-ratio:9/16;object-fit:contain;background:#07071a;cursor:pointer}
+.line{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(30px,3.2vw,45px);line-height:1.23;margin:8px 0 13px;letter-spacing:-.04em}
+h2{font-size:19px;line-height:1.5;margin:0}
+p{margin:0 0 17px;color:var(--muted)}
+small{color:var(--muted);font-size:13px}
+.label{font:600 13px/1.5 Consolas,monospace;color:var(--mint);letter-spacing:.09em}
+button,a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{font:inherit;font-weight:700;transition:background .14s,color .14s;background:#252a45;border:1px solid #444964;border-radius:12px;padding:8px 14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:hover{background:#343962}
+#picker{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 26px}
+#picker button{text-align:left;display:grid;grid-template-columns:32px 1fr;align-items:center;padding:11px 12px 12px;line-height:1.4;gap:8px;background:#1b2039}
+#picker button[aria-pressed=true]{border-color:var(--gold);background:#393141;color:var(--gold)}
+#picker button:hover{border-color:#fbe4aa}
+#picker span:first-child{font:700 17px/1.4 Consolas;color:#979fc5}#picker button[aria-pressed=true] span:first-child{color:inherit}
+#picker small{font-size:12px;font-weight:500;margin-top:4px;display:block}
+#play{min-width:102px;border:none;background:var(--gold);color:#241738}
+.player .line{padding:10px 3px 2px}
+.player a{color:#c0c9f5;font-size:13px;padding:4px}
+#time{font:13px/1 Consolas,monospace;color:var(--mint);white-space:nowrap}
+.intro{color:var(--ink);font-size:16px}
+.instruction{padding-top:17px;border-top:1px solid var(--line)}
+.instruction p{margin:7px 0 12px;font-size:14px}
+strong{color:#f8e292}
+#copy{background:var(--mint);font-size:14px;color:#15233e;border:0}
+#words{display:block;width:100%;height:136px;border:1px solid #424968;border-radius:13px;font:15px/1.75 inherit;font-family:inherit;font-size:15px;line-height:1.7;padding:13px 15px;background:#151931;color:#f8f5fd;resize:vertical}
+#hint{display:block;color:var(--mint);min-height:23px;margin:6px 0 7px}
+#next{font-weight:500;font-size:13px;background:transparent;border-color:#404360}
+footer{padding:18px 0 32px;color:#939dc7;border-top:1px solid var(--line);font-size:13px}
+.key{padding:2px 6px;color:var(--gold);border:1px solid #49506f;border-radius:6px}
+@media(max-width:800px){main{gap:24px;grid-template-columns:minmax(260px,42%) minmax(0,1fr)}section.player{min-width:0}.player .line{gap:5px}#picker button{padding:9px;grid-template-columns:auto 1fr;font-size:14px}#words{height:170px}#time{font-size:11px}}
+@media(max-width:680px){header{padding:14px 0}header b{font-size:16px}header small{font-size:10px}main{display:flex;flex-direction:column;padding:17px 0 20px;gap:20px}section.player{align-self:center;position:static;width:min(92%,329px,calc(37vh + 14px))}.side{width:100%}h1{font-size:30px}#words{height:166px}.intro{font-size:15px}#picker{margin-top:8px}#picker button{font-size:14px}#time{display:none}}
+</style></head><body>
+<header><b><i class="mark"></i>暂停挑战</b><small>钧男AI　/　学员版　2.0</small></header>
+<main>
+<section class="player" aria-label="试一局"><video id="screen" playsinline controls preload="auto" aria-label="暂停挑战原片" src="class.mp4"></video><div class="line"><button id="play">开始挑战</button><span id="time">00.0 / 08.0</span><a id="direct" href="class.mp4" target="_blank" rel="noopener">单独打开 ↗</a></div></section>
+<section class="side">
+<div class="label" id="flag">01　/　校园</div>
+<h1 id="title">老师来了！</h1>
+<p class="intro" id="how">白针进绿区，暂停帮他藏好漫画。看看最后一轮谁也在追更。</p>
+<div class="line"><h2>选一条试试</h2><small>播放中按 <span class="key">空格</span> 暂停</small></div>
+<div id="picker" role="group" aria-label="切换样片"></div>
+<div class="instruction">
+<div class="line"><h2>让 Codex 带你做</h2><button id="copy">复制这句</button></div>
+<p>先完整解压。用 Codex 打开能看到 <strong>SKILL.md</strong> 的文件夹，发下面这句话。</p>
+<textarea id="words" aria-label="可以复制给 Codex 的指令" readonly></textarea><small id="hint" role="status"></small>
+<div class="line"><button id="next">想换个全新题材</button><a id="details" href="先看这里.txt" target="_blank" rel="noopener"><small>打开文字说明 ↗</small></a></div>
+</div></section></main>
+<footer>按下暂停时，当前这帧就会留在屏幕上。下一轮照常播放，视频不会记录你的操作。样片可以离线观看，重新制作需要电脑上的绘图和编码工具。</footer>
+<script>
+const $=x=>document.getElementById(x),v=$('screen');
+const choices=[
+ ['class','老师来了！','校园','白针进绿区，暂停帮他藏好漫画。看看最后一轮谁也在追更。','把老师手里的书封换成和学生同款的闪电图案提前埋伏笔，最后一轮再揭晓。'],
+ ['fish','小猫偷鱼！','夜市','老板推门时帮小猫藏鱼。能停到它假装招财猫的那一帧吗？','给第三轮的招财猫添一个会摇动的小金铃。'],
+ ['star','接住流星！','奇幻','等星星落进篮子，按暂停。想挑战双子星就盯第四轮。','在接住双子星时，给飞船留两道交织的彩色尾迹。'],
+ ['cat-hats','给小猫戴帽子','入门','帽檐落稳后暂停，显示 0 毫秒就算命中。试试最后的青蛙帽。','']
+];
+let current=0,original='',advanced=false;
+function fixed(n){return String(n).padStart(2,'0')}
+function timer(){const sec=t=>Number.isFinite(t)?t.toFixed(1).padStart(4,'0'):'00.0';$('time').textContent=sec(v.currentTime)+' / '+sec(v.duration)}
+function action(){if(v.paused||v.ended){if(v.ended)v.currentTime=0;v.play().catch(()=>{$('hint').textContent='请完整解压后，用浏览器或系统播放器打开 MP4。'})}else v.pause()}
+function opening(){ $('play').textContent=v.ended?'再试一次':v.paused?(v.currentTime>0?'继续播放':'开始挑战'):'暂停！';timer()}
+function prompt(reset=true){
+ const c=choices[current];advanced=!reset;
+ original=current===3?'请读取当前文件夹的 SKILL.md 和 references/demo.md，检查工具，在新目录重新渲染 12 秒《给小猫戴帽子》，核对三顶帽子的命中帧并交付 MP4。':'请读取当前文件夹的 SKILL.md，按 '+c[0]+' 场景重新渲染《'+c[1]+'》。先检查环境，用简单难度做 10 秒、5 轮、10 个结局的有声竖屏视频。输出到新文件夹，检查实帧后把 MP4 给我。';
+ $('words').value=reset?original:'继续用这个 Skill。自己想一个和刚才不同的生活场景，先完成原创角色、动作与 10 个结局的设计，保留白针进绿区的玩法。为新题写新的场景代码，做完 8 秒有声竖屏 MP4。先看五轮画面，再检查成片，直接把结果给我。';
+ $('next').textContent=reset?'想换个全新题材':'回到当前样片的练习';
+ $('hint').textContent=reset&&c[4]?'进阶练习　'+c[4]:reset?'这条旧版入门片用 Node.js 制作，原片为静音。':'新题需要重新画场景和编写动作。';
+}
+function choose(i){
+ current=i;const c=choices[i];v.pause();v.src=c[0]+'.mp4';v.load();$('direct').href=c[0]+'.mp4';
+ $('title').textContent=c[1];$('how').textContent=c[3];$('flag').textContent=fixed(i+1)+'　/　'+c[2];
+ [...$('picker').children].forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));prompt(true);opening()
+}
+choices.forEach((c,i)=>{let b=document.createElement('button');b.innerHTML='<span>'+fixed(i+1)+'</span><span>'+c[1]+'<small>'+(i<3?'8 秒 · 5 轮 · 有声':'12 秒 · 3 轮 · 静音')+'</small></span>';b.onclick=()=>choose(i);$('picker').appendChild(b)});
+['timeupdate','seeked','loadedmetadata','play','pause','ended'].forEach(s=>v.addEventListener(s,opening));
+$('play').onclick=action;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.altKey&&!e.ctrlKey&&!e.repeat&&!['TEXTAREA','INPUT','VIDEO','BUTTON'].includes(e.target.tagName)){e.preventDefault();action()}});
+$('copy').onclick=async()=>{let ok=false;const w=$('words');try{await navigator.clipboard.writeText(w.value);ok=true}catch(e){w.focus();w.select();try{ok=document.execCommand('copy')}catch(e){}}
+$('hint').textContent=ok?'已复制。回到 Codex，粘贴后发送。':'文字已选中，请按 Ctrl + C 或 Command + C。'};
+$('next').onclick=()=>prompt(advanced);
+choose(0)
+</script></body></html>

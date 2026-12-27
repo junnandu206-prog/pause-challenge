@@ -11,3 +11,6 @@ demo-output/
 .env.*
 .DS_Store
 Thumbs.db
+pause-fish-*/
+pause-class-*/
+pause-star-*/

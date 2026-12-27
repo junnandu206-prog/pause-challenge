@@ -1,4 +1,4 @@
 interface:
   display_name: "暂停挑战"
-  short_description: "一句话设计原创暂停挑战，制作竖屏短视频，逐帧核对命中与计时"
-  default_prompt: "用 $pause-challenge 自选一个生活题材，做一条 12 秒竖屏暂停挑战。给观众 3 次机会，检查每轮的命中画面，直接交付 MP4。"
+  short_description: "做有声像素短剧，五轮十个结局，导出并逐帧核对暂停画面与计时"
+  default_prompt: "用 $pause-challenge 做一条《老师来了》有声竖屏暂停挑战。8 秒 5 轮，白针进绿区时藏好漫画。交付 MP4 并检查命中实帧。"
